@@ -35,7 +35,38 @@ def serial_fraction(s, p):
 
     return (1 / s - 1 / p) / (1 - 1 / p)
 
+import math
 
+
+def estimate_problem_size(results):
+
+    print("\nBONUS: ISOEFFICIENCY ESTIMATION")
+
+    largest_n = max(r["n"] for r in results)
+
+    for p in [2, 4, 8]:
+
+        row = next(
+            r for r in results
+            if r["n"] == largest_n and r["p"] == p
+        )
+
+        ts = row["ts"]
+        to = row["overhead"]
+
+        if to <= 0:
+            print(f"p={p}: No positive overhead to model")
+            continue
+
+        estimated_n = math.ceil(
+            1.5 * to * largest_n / ts
+        )
+
+        print(
+            f"p={p}: Estimated n for E >= 0.6: "
+            f"{estimated_n:,}"
+        )
+        
 def calculate_metrics():
 
     timings = defaultdict(list)
@@ -133,6 +164,8 @@ def calculate_metrics():
 
     print("\nMetrics saved successfully.")
 
+    estimate_problem_size(results)
+    
     return results
 
 
