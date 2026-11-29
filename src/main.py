@@ -1,4 +1,6 @@
 
+from metrics import calculate_metrics
+from plot import generate_plots
 import multiprocessing as mp
 import csv
 import time
@@ -101,4 +103,16 @@ def run_benchmark():
 if __name__ == "__main__":
 
     mp.freeze_support()
+
+    print("Starting Parallel Performance Analyzer")
+
+    # Part A
     run_benchmark()
+
+    # Part B
+    calculate_metrics()
+
+    # Part C
+    generate_plots()
+
+    print("\nAll tasks completed successfully.")
